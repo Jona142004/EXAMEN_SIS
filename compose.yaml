@@ -1,0 +1,14 @@
+services:
+  entrada:
+    build: ./entrada
+    ports:
+      - "8000:5000"          # unico puerto publicado al host
+    environment:
+      PROCESADOR_URL: http://procesador:5001   # nombre del servicio + puerto interno
+    depends_on:
+      - procesador
+
+  procesador:
+    build: ./procesador
+    expose:
+      - "5001"               # solo accesible dentro de la red de Compose
